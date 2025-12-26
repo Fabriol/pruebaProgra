@@ -10,7 +10,7 @@ public class IndexController {
     //PUT: Actualizar info -UPDATE
     //DELETE: Eliminar info -DELETE
 
-    @GetMapping("/index")
+    @GetMapping({"/","/index"})
     //METODO
     public String home(){
         return "index";

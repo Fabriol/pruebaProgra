@@ -2,46 +2,58 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
 
-<nav th:fragment="navbar" class="bg-neutral-secondary-soft w-full border-b border-default shadow-sm">
+<nav th:fragment="navbar"
+     class="fixed top-0 z-50 w-full bg-neutral-secondary-soft border-b border-default shadow-sm">
+
     <div class="max-w-screen-xl mx-auto flex flex-wrap items-center justify-between p-4">
+
         <!-- Logo -->
         <a th:href="@{/}" class="flex items-center space-x-3">
-            <img th:src="@{https://i.postimg.cc/XqLCY6cw/libroooo.png}" class="h-7" alt="Logo"/>
-            <span class="self-center text-xl font-semibold whitespace-nowrap text-heading">
-                E-Libro
+            <img th:src="@{https://i.postimg.cc/XqLCY6cw/libroooo.png}"
+                 class="h-8" alt="Logo"/>
+            <span class="self-center text-xl font-semibold text-heading">
+                Gestión de Cursos
             </span>
         </a>
 
         <!-- Botón móvil -->
-        <button data-collapse-toggle="navbar-solid" type="button"
-                class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base
-                       md:hidden hover:bg-neutral-secondary hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
-                aria-controls="navbar-solid" aria-expanded="false">
-            <span class="sr-only">Abrir menú principal</span>
-            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+        <button data-collapse-toggle="navbar-solid"
+                type="button"
+                class="inline-flex items-center p-2 w-10 h-10 justify-center
+                       text-sm rounded-base md:hidden hover:bg-neutral-secondary">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-width="2"
                       d="M5 7h14M5 12h14M5 17h14"/>
             </svg>
         </button>
 
         <!-- Menú -->
         <div class="hidden w-full md:block md:w-auto" id="navbar-solid">
-            <ul class="flex flex-col md:flex-row md:space-x-8 font-medium p-4 md:p-0 mt-4 md:mt-0 border border-default rounded-base md:border-0 bg-neutral-secondary-soft">
+            <ul class="flex flex-col md:flex-row md:space-x-8 font-medium
+                       p-4 md:p-0 mt-4 md:mt-0
+                       bg-neutral-secondary-soft rounded-base">
+
                 <li>
-                    <a th:href="@{/index}" class="block py-2 px-3 rounded hover:text-fg-brand">Home</a>
+                    <a th:href="@{/}"
+                       class="block py-2 px-3 rounded hover:text-fg-brand">
+                        Inicio
+                    </a>
                 </li>
+
                 <li>
-                    <a th:href="@{/libros}" class="block py-2 px-3 rounded hover:text-fg-brand">Lista Libros</a>
+                    <a th:href="@{/cursos}"
+                       class="block py-2 px-3 rounded hover:text-fg-brand">
+                        Cursos
+                    </a>
                 </li>
+
                 <li>
-                    <a th:href="@{/usuarios/formUsuario}" class="block py-2 px-3 rounded hover:text-fg-brand">Registro Usuario</a>
+                    <a th:href="@{/login}"
+                       class="block py-2 px-3 rounded hover:text-fg-brand">
+                        Iniciar Sesión
+                    </a>
                 </li>
-                <li>
-                    <a th:href="@{/usuarios}" class="block py-2 px-3 rounded hover:text-fg-brand">Lista Usuarios</a>
-                </li>
-                <li>
-                    <a th:href="@{/login}" class="block py-2 px-3 rounded hover:text-fg-brand">Iniciar Sesión</a>
-                </li>
+
             </ul>
         </div>
     </div>

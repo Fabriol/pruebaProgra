@@ -16,36 +16,33 @@
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 
 <!-- Contenedor del formulario -->
-<div class="max-w-sm mx-auto mt-20 p-6 bg-neutral-primary-soft rounded-base shadow-md">
-    <h1 class="text-2xl font-semibold text-center mb-6">Login de Usuarios</h1>
+<body class="bg-neutral-secondary-soft flex items-center justify-center h-screen">
 
-    <!-- Mensaje de logout -->
-    <div th:if="${param.logout}" class="mb-4 text-green-600 text-center">
-        ¡Has cerrado sesión exitosamente!
-    </div>
+<div class="bg-white p-8 rounded-base shadow-md w-full max-w-md">
 
-    <!-- Formulario de login -->
-    <form th:action="@{/login}" method="post" class="space-y-5">
+    <h2 class="text-2xl font-semibold text-center mb-6">Iniciar Sesión</h2>
+
+    <form th:action="@{/login}" method="post" class="space-y-4">
+
         <div>
-            <label for="username" class="block mb-2 text-sm font-medium text-heading">Usuario:</label>
-            <input type="text" id="username" name="username" placeholder="username"
-                   class="bg-neutral-secondary-medium border border-default-medium text-black text-sm rounded-base
-                  focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body">
+            <label class="block text-sm font-medium">Usuario</label>
+            <input type="text" name="username" required
+                   class="w-full border rounded-base p-2">
         </div>
 
         <div>
-            <label for="password" class="block mb-2 text-sm font-medium text-heading">Password:</label>
-            <input type="password" id="password" name="password"
-                   class="bg-neutral-secondary-medium border border-default-medium text-black text-sm rounded-base
-                  focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body">
+            <label class="block text-sm font-medium">Contraseña</label>
+            <input type="password" name="password" required
+                   class="w-full border rounded-base p-2">
         </div>
 
-        <div class="text-center">
-            <input type="submit" value="Login"
-                   class="w-full text-black bg-brand hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium
-                          font-medium rounded-base text-sm px-4 py-2 shadow-xs focus:outline-none cursor-pointer">
-        </div>
+        <button type="submit"
+                class="w-full bg-brand text-white py-2 rounded-base hover:bg-brand-strong">
+            Ingresar
+        </button>
+
     </form>
+
 </div>
 
 </body>

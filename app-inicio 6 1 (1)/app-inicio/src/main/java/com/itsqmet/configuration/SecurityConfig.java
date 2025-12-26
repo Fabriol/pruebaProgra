@@ -12,36 +12,53 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    //BAMOS A UTILIZAR EL INCRPTADOR PARA VEREFICAR LA CONTRASEÑA
+    // 🔐 Encriptador de contraseñas
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    //configuracion de filtros o seguridad
+    // 🔒 Configuración de seguridad
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+
         http
+                // desactivar csrf para formularios simples
                 .csrf(csrf -> csrf.disable())
+
+                // autorización por rutas
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/login", "/usuarios/formUsuario", "/usuarios/registrarUsuario").permitAll()
-                        .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
-                        //roles
-                        .requestMatchers("/usuarios/**").hasRole("ADMIN")
+
+                        // públicas
+                        .requestMatchers(
+                                "/", "/index", "/login", "/usuarios/formUsuario", "/usuarios/registrarUsuario", "/css/**",
+                                "/js/**", "/images/**"
+                        ).permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/libros/**").hasAnyRole("ADMIN", "ESTUDIANTE", "BIBLIOTECARIO")
+                        .requestMatchers("/usuarios/**").hasRole("ADMIN")
+
+                        .requestMatchers("/docente/**").hasRole("DOCENTE")
+
+                        .requestMatchers("/cursos/**").hasAnyRole("ADMIN", "DOCENTE")
+
+                        .requestMatchers("/estudiante/**").hasRole("ESTUDIANTE")
+
                         .anyRequest().authenticated()
                 )
+
                 .formLogin(form -> form
                         .loginPage("/login")
+                        .loginProcessingUrl("/login")
                         .defaultSuccessUrl("/login/postLogin", true)
                         .permitAll()
                 )
+
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout")
                         .permitAll()
                 );
+
         return http.build();
     }
 }

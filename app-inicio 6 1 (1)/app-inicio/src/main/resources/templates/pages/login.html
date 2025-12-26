@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+          crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body class="bg-neutral-secondary-soft">
+
+<!-- Navbar reutilizable -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- Contenedor del formulario -->
+<div class="max-w-sm mx-auto mt-20 p-6 bg-neutral-primary-soft rounded-base shadow-md">
+    <h1 class="text-2xl font-semibold text-center mb-6">Login de Usuarios</h1>
+
+    <!-- Mensaje de logout -->
+    <div th:if="${param.logout}" class="mb-4 text-green-600 text-center">
+        ¡Has cerrado sesión exitosamente!
+    </div>
+
+    <!-- Formulario de login -->
+    <form th:action="@{/login}" method="post" class="space-y-5">
+        <div>
+            <label for="username" class="block mb-2 text-sm font-medium text-heading">Usuario:</label>
+            <input type="text" id="username" name="username" placeholder="username"
+                   class="bg-neutral-secondary-medium border border-default-medium text-black text-sm rounded-base
+                  focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body">
+        </div>
+
+        <div>
+            <label for="password" class="block mb-2 text-sm font-medium text-heading">Password:</label>
+            <input type="password" id="password" name="password"
+                   class="bg-neutral-secondary-medium border border-default-medium text-black text-sm rounded-base
+                  focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body">
+        </div>
+
+        <div class="text-center">
+            <input type="submit" value="Login"
+                   class="w-full text-black bg-brand hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium
+                          font-medium rounded-base text-sm px-4 py-2 shadow-xs focus:outline-none cursor-pointer">
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
